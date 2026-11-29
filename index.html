@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DevOps Control Center</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #eef2ff;
+    background: #070b18;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 15%, #6c3cff55, transparent 25%),
+        radial-gradient(circle at 85% 30%, #00d9ff44, transparent 24%),
+        radial-gradient(circle at 50% 90%, #ff2f9160, transparent 28%);
+    z-index: -2;
+}
+
+.grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(#ffffff08 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+    background-size: 42px 42px;
+    z-index: -1;
+}
+
+/* NAVBAR */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    position: sticky;
+    top: 0;
+    background: #070b18dd;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid #ffffff12;
+    z-index: 100;
+}
+
+.logo {
+    font-weight: 900;
+    font-size: 22px;
+}
+
+.logo span {
+    color: #43e7ff;
+}
+
+nav a {
+    color: #aeb8d3;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #43e7ff;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 75vh;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: center;
+    gap: 40px;
+    padding: 70px 8%;
+}
+
+.eyebrow {
+    color: #43e7ff;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 90px);
+    line-height: 1;
+    margin: 18px 0;
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #43e7ff,
+        #ff5daf
+    );
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 700px;
+    color: #aeb8d3;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 22px;
+    border-radius: 12px;
+    background: linear-gradient(
+        90deg,
+        #7047eb,
+        #e43f9f
+    );
+    color: white;
+    text-decoration: none;
+    font-weight: 800;
+    margin: 15px 10px 0 0;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px #7647ec77;
+}
+
+/* TERMINAL */
+
+.terminal {
+    background: #080d1ddd;
+    border: 1px solid #ffffff1c;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 25px 70px #0008;
+    transition: 0.35s;
+}
+
+.terminal:hover {
+    transform: translateY(-5px);
+}
+
+.tbar {
+    padding: 14px 18px;
+    background: #11172a;
+}
+
+.dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.red { background: #ff5f57; }
+.yellow { background: #febc2e; }
+.green { background: #28c840; }
+
+.code {
+    padding: 24px;
+    color: #8ef6bd;
+    font: 14px/1.9 Consolas, monospace;
+    min-height: 285px;
+}
+
+.blue { color: #43e7ff; }
+.grey { color: #9aa7c7; }
+.pink { color: #ff7db9; }
+.green-text { color: #45f0bb; }
+
+.blink {
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+/* SECTIONS */
+
+section {
+    padding: 65px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 40px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #96a1bf;
+    max-width: 700px;
+    margin: -25px auto 40px;
+    line-height: 1.6;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: linear-gradient(
+        145deg,
+        #141a30dd,
+        #0b1020dd
+    );
+
+    border: 1px solid #ffffff16;
+    border-radius: 18px;
+    padding: 24px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #42deff88;
+    box-shadow: 0 18px 45px #00cfff18;
+}
+
+.icon {
+    font-size: 35px;
+}
+
+.card h3 {
+    margin: 15px 0 8px;
+}
+
+.card p {
+    color: #96a1bf;
+    line-height: 1.6;
+}
+
+/* PIPELINE */
+
+.pipeline {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.stage {
+    min-width: 120px;
+    text-align: center;
+    padding: 20px 12px;
+    background: #10172b;
+    border: 1px solid #ffffff14;
+    border-radius: 16px;
+    transition: 0.35s;
+}
+
+.stage.active {
+    transform: translateY(-7px);
+    border-color: #45f0bb;
+    box-shadow: 0 0 30px #45f0bb44;
+}
+
+.stage .circle {
+    width: 48px;
+    height: 48px;
+    margin: auto auto 10px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #7047eb,
+        #00d9ff
+    );
+
+    font-weight: 900;
+}
+
+.arrow {
+    color: #43e7ff;
+    font-size: 25px;
+}
+
+/* ARCHITECTURE */
+
+.architecture {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.arch-box {
+    padding: 20px 25px;
+    min-width: 140px;
+    text-align: center;
+    background: #11182c;
+    border: 1px solid #7047eb;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.arch-box:hover {
+    transform: scale(1.07);
+    border-color: #43e7ff;
+    box-shadow: 0 0 30px #43e7ff33;
+}
+
+.arch-icon {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 20px;
+}
+
+.metric {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 18px 0 8px;
+}
+
+.status {
+    color: #45f0bb;
+}
+
+.bar {
+    height: 10px;
+    background: #202741;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    width: 0;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        #7047eb,
+        #43e7ff,
+        #45f0bb
+    );
+    transition: 1.4s;
+}
+
+.number {
+    font-size: 50px;
+    font-weight: 900;
+    color: #43e7ff;
+}
+
+.deploy {
+    width: 100%;
+    border: none;
+    padding: 18px;
+    margin-top: 15px;
+    border-radius: 14px;
+
+    background: linear-gradient(
+        90deg,
+        #00c98b,
+        #17d7eb
+    );
+
+    font-weight: 900;
+    color: #07131a;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.deploy:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 28px #25dfe744;
+}
+
+.deploy:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+#log {
+    margin-top: 18px;
+    background: #050914;
+    border-radius: 12px;
+    padding: 15px;
+    height: 170px;
+    overflow: auto;
+    color: #8ef6bd;
+    font: 13px/1.7 Consolas, monospace;
+}
+
+.toast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    background: #101827;
+    border: 1px solid #45f0bb;
+    padding: 15px 20px;
+    border-radius: 12px;
+    transform: translateY(150px);
+    transition: 0.4s;
+    z-index: 999;
+}
+
+.toast.show {
+    transform: translateY(0);
+}
+
+footer {
+    text-align: center;
+    color: #74809d;
+    padding: 40px;
+    border-top: 1px solid #ffffff10;
+}
+
+@media(max-width: 1000px) {
+
+    .cards {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+}
+
+@media(max-width: 900px) {
+
+    .hero,
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    nav .links {
+        display: none;
+    }
+
+}
+
+@media(max-width: 600px) {
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero,
+    section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .pipeline {
+        flex-direction: column;
+    }
+
+    .arrow {
+        transform: rotate(90deg);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="grid"></div>
+<!-- NAVIGATION -->
+
+<nav>
+
+    <div class="logo">
+        ⚡ DEV<span>OPS</span> LAB
+    </div>
+
+    <div class="links">
+
+        <a href="#stack">Toolchain</a>
+
+        <a href="#pipeline">CI/CD</a>
+
+        <a href="#architecture">Architecture</a>
+
+        <a href="#demo">Live Demo</a>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<header class="hero">
+
+<div>
+
+    <div class="eyebrow">
+
+        JUNIOR DEVOPS ENGINEER • LIVE DEMO
+
+    </div>
+
+    <h1>
+
+        SHIP FAST.
+
+        <br>
+
+        RUN SMART.
+
+    </h1>
+
+    <p>
+
+        An interactive DevOps demonstration showing
+        how application code moves from source control
+        through CI/CD, quality checks, artifact management,
+        containerization and deployment.
+
+    </p>
+
+    <a
+        class="btn"
+        href="#pipeline">
+
+        Explore Pipeline ↓
+
+    </a>
+
+    <a
+        class="btn"
+        href="#demo">
+
+        Run Deployment ⚡
+
+    </a>
+
+</div>
+
+
+<!-- TERMINAL -->
+
+<div class="terminal">
+
+    <div class="tbar">
+
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+
+    </div>
+
+    <div class="code">
+
+        $ git push origin main
+
+        <br>
+
+        <span class="grey">
+            → GitHub webhook triggered
+        </span>
+
+        <br><br>
+
+        $ jenkins build
+
+        <br>
+
+        <span class="blue">
+            ✓ Build successful
+        </span>
+
+        <br><br>
+
+        $ sonar-quality-gate
+
+        <br>
+
+        <span class="green-text">
+            ✓ Quality Gate PASSED
+        </span>
+
+        <br><br>
+
+        $ docker build -t devops-app:v1 .
+
+        <br>
+
+        <span class="pink">
+            ✓ Docker image created
+        </span>
+
+        <br><br>
+
+        $ deploy production
+
+        <br>
+
+        <span class="green-text">
+            ✓ Application running
+        </span>
+
+        <br><br>
+
+        $ <span class="blink">█</span>
+
+    </div>
+
+</div>
+
+</header>
+<section id="stack">
+
+<h2 class="section-title">
+    My DevOps Toolchain
+</h2>
+
+<p class="section-subtitle">
+
+    Technologies used across the application delivery
+    lifecycle, from source control through deployment.
+
+</p>
+
+<div class="cards">
+
+
+<div class="card">
+
+    <div class="icon">🔀</div>
+
+    <h3>Git & GitHub</h3>
+
+    <p>
+        Source code management, repositories,
+        branches, commits and webhook-triggered automation.
+    </p>
+
+</div>
+
+
+<div class="card">
+
+    <div class="icon">⚙️</div>
+
+    <h3>Jenkins</h3>
+
+    <p>
+        CI/CD pipeline orchestration for automated
+        application build, testing and deployment.
+    </p>
+
+</div>
+
+
+<div class="card">
+
+    <div class="icon">🛠️</div>
+
+    <h3>Maven</h3>
+
+    <p>
+        Java application build automation
+        and dependency management.
+    </p>
+
+</div>
+
+
+<div class="card">
+
+    <div class="icon">✅</div>
+
+    <h3>SonarQube</h3>
+
+    <p>
+        Static analysis and quality gates
+        before application deployment.
+    </p>
+
+</div>
+
+
+<div class="card">
+
+    <div class="icon">📦</div>
+
+    <h3>Nexus</h3>
+
+    <p>
+        Repository management for storing
+        versioned application artifacts.
+    </p>
+
+</div>
+
+
+<div class="card">
+
+    <div class="icon">🐳</div>
+
+    <h3>Docker</h3>
+
+    <p>
+        Containerization for consistent and
+        portable application environments.
+    </p>
+
+</div>
+
+
+<div class="card">
+
+    <div class="icon">☸️</div>
+
+    <h3>Kubernetes</h3>
+
+    <p>
+        Container orchestration using deployments,
+        pods and services.
+    </p>
+
+</div>
+
+
+<div class="card">
+
+    <div class="icon">☁️</div>
+
+    <h3>AWS</h3>
+
+    <p>
+        Cloud infrastructure using services
+        such as EC2, IAM and ECR.
+    </p>
+
+</div>
+
+
+</div>
+
+</section>
+<!-- CI/CD PIPELINE -->
+
+<section id="pipeline">
+
+<h2 class="section-title">
+    CI/CD Delivery Pipeline
+</h2>
+
+<p class="section-subtitle">
+
+    Click Run Deployment below to watch
+    the pipeline activate one stage at a time.
+
+</p>
+
+<div class="pipeline">
+
+    <div class="stage">
+
+        <div class="circle">1</div>
+
+        GitHub
+
+    </div>
+
+    <div class="arrow">→</div>
+
+    <div class="stage">
+
+        <div class="circle">2</div>
+
+        Build
+
+    </div>
+
+    <div class="arrow">→</div>
+
+    <div class="stage">
+
+        <div class="circle">3</div>
+
+        Test
+
+    </div>
+
+    <div class="arrow">→</div>
+
+    <div class="stage">
+
+        <div class="circle">4</div>
+
+        SonarQube
+
+    </div>
+
+    <div class="arrow">→</div>
+
+    <div class="stage">
+
+        <div class="circle">5</div>
+
+        Nexus
+
+    </div>
+
+    <div class="arrow">→</div>
+
+    <div class="stage">
+
+        <div class="circle">6</div>
+
+        Deploy
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- ARCHITECTURE -->
+
+<section id="architecture">
+
+<h2 class="section-title">
+    Application Architecture
+</h2>
+
+<p class="section-subtitle">
+
+    A simple view of how a developer change
+    moves through an automated DevOps workflow.
+
+</p>
+
+<div class="architecture">
+
+    <div class="arch-box">
+
+        <div class="arch-icon">👨‍💻</div>
+
+        Developer
+
+    </div>
+
+    <div class="arrow">→</div>
+
+    <div class="arch-box">
+
+        <div class="arch-icon">🔀</div>
+
+        GitHub
+
+    </div>
+
+    <div class="arrow">→</div>
+
+    <div class="arch-box">
+
+        <div class="arch-icon">⚙️</div>
+
+        Jenkins
+
+    </div>
+
+    <div class="arrow">→</div>
+
+    <div class="arch-box">
+
+        <div class="arch-icon">📦</div>
+
+        Artifact
+
+    </div>
+
+    <div class="arrow">→</div>
+
+    <div class="arch-box">
+
+        <div class="arch-icon">🐳</div>
+
+        Container
+
+    </div>
+
+    <div class="arrow">→</div>
+
+    <div class="arch-box">
+
+        <div class="arch-icon">☁️</div>
+
+        Cloud
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- LIVE DEMO -->
+
+<section id="demo">
+
+<h2 class="section-title">
+    Interactive Deployment Demo
+</h2>
+
+<p class="section-subtitle">
+
+    Run a simulated deployment to demonstrate
+    the sequence of a typical CI/CD workflow.
+
+</p>
+
+<div class="dashboard">
+
+
+<div class="card">
+
+<h3>📊 Pipeline Health</h3>
+
+
+<div class="metric">
+
+    <span>Build</span>
+
+    <strong class="status">
+        SUCCESS
+    </strong>
+
+</div>
+
+<div class="bar">
+
+    <div
+        class="fill"
+        data-width="96%">
+    </div>
+
+</div>
+
+
+<div class="metric">
+
+    <span>Automated Tests</span>
+
+    <strong>88%</strong>
+
+</div>
+
+<div class="bar">
+
+    <div
+        class="fill"
+        data-width="88%">
+    </div>
+
+</div>
+
+
+<div class="metric">
+
+    <span>Quality Gate</span>
+
+    <strong class="status">
+        PASSED
+    </strong>
+
+</div>
+
+<div class="bar">
+
+    <div
+        class="fill"
+        data-width="100%">
+    </div>
+
+</div>
+
+
+<div class="metric">
+
+    <span>Deployment</span>
+
+    <strong class="status">
+        HEALTHY
+    </strong>
+
+</div>
+
+<div class="bar">
+
+    <div
+        class="fill"
+        data-width="93%">
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- DEPLOYMENT CONTROL -->
+
+<div class="card">
+
+<h3>
+    🚀 Deployment Control
+</h3>
+
+<div class="number">
+    99.9%
+</div>
+
+<p>
+    Demo service availability target
+</p>
+
+<button
+    class="deploy"
+    id="deployButton"
+    onclick="deploy()">
+
+    🚀 RUN DEPLOYMENT
+
+</button>
+
+
+<div id="log">
+
+    Ready...
+
+    <br>
+
+    Click RUN DEPLOYMENT to begin.
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<footer>
+
+    ⚡ Built by Shiva
+
+    <br><br>
+
+    Junior DevOps Engineer
+    • CI/CD
+    • Docker
+    • AWS
+    • Jenkins
+
+</footer>
+
+
+<div
+    class="toast"
+    id="toast">
+
+    ✅ Deployment completed successfully!
+
+</div>
+<script>
+
+/* Progress bar animation */
+
+const fills =
+document.querySelectorAll(".fill");
+
+const observer =
+new IntersectionObserver(
+
+    entries => {
+
+        entries.forEach(
+
+            entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.style.width =
+                    entry.target.dataset.width;
+
+                }
+
+            }
+
+        );
+
+    },
+
+    {
+        threshold: 0.4
+    }
+
+);
+
+fills.forEach(
+
+    fill => {
+
+        observer.observe(fill);
+
+    }
+
+);
+
+
+/* Interactive deployment */
+
+async function deploy() {
+
+    const button =
+    document.getElementById(
+        "deployButton"
+    );
+
+    const log =
+    document.getElementById(
+        "log"
+    );
+
+    const stages =
+    [
+        ...document.querySelectorAll(
+            ".stage"
+        )
+    ];
+
+
+    button.disabled = true;
+
+    button.textContent =
+    "⚙️ DEPLOYING...";
+
+
+    log.innerHTML =
+    "Starting CI/CD Pipeline...<br><br>";
+
+
+    /* Reset pipeline */
+
+    stages.forEach(
+
+        stage => {
+
+            stage.classList.remove(
+                "active"
+            );
+
+        }
+
+    );
+
+
+    const steps = [
+
+        "🔀 [1/6] Pulling source code from GitHub...",
+
+        "⚙️ [2/6] Jenkins build started...",
+
+        "🧪 [3/6] Running automated tests...",
+
+        "✅ [4/6] SonarQube quality gate PASSED...",
+
+        "📦 [5/6] Publishing artifact to Nexus...",
+
+        "🚀 [6/6] Deploying application...",
+
+        "✅ RELEASE SUCCESSFUL!"
+
+    ];
+
+
+    for (
+        let i = 0;
+        i < steps.length;
+        i++
+    ) {
+
+        await new Promise(
+
+            resolve =>
+
+            setTimeout(
+                resolve,
+                800
+            )
+
+        );
+
+
+        log.innerHTML +=
+        steps[i] + "<br>";
+
+
+        log.scrollTop =
+        log.scrollHeight;
+
+
+        if (i < stages.length) {
+
+            stages[i]
+            .classList
+            .add(
+                "active"
+            );
+
+        }
+
+    }
+
+
+    button.disabled = false;
+
+
+    button.textContent =
+    "🚀 RUN DEPLOYMENT AGAIN";
+
+
+    const toast =
+    document.getElementById(
+        "toast"
+    );
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    setTimeout(
+
+        () => {
+
+            toast.classList.remove(
+                "show"
+            );
+
+        },
+
+        3500
+
+    );
+
+}
+
+</script>
+
+</body>
+</html>
